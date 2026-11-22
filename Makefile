@@ -42,7 +42,7 @@ export RUSTFLAGS := \
 all: install
 
 libpurec:
-	$(MAKE) -C $(ROOT_DIR)/src/libc
+	$(MAKE) -C $(ROOT_DIR)/programs/PureC-OS-Core-Programs/libc
 
 libvb:
 	$(MAKE) -C $(ROOT_DIR)/video-backend
@@ -52,11 +52,11 @@ bins: libpurec libvb $(LD_SCRIPT) $(PANEL_OBJECTS)
 
 $(CXX_OUT_DIR)/audio_panel.o: $(CURDIR)/cxx/panel/audio_panel.cpp $(CURDIR)/cxx/panel/audio_panel.h $(CURDIR)/cxx/panel/ring3.h
 	@mkdir -p $(@D)
-	$(CXX_USER) $(USER_CXXFLAGS) -I$(ROOT_DIR)/src/libc/include -c $< -o $@
+	$(CXX_USER) $(USER_CXXFLAGS) -I$(ROOT_DIR)/programs/PureC-OS-Core-Programs/libc/include -c $< -o $@
 
 $(CXX_OUT_DIR)/ring3.o: $(CURDIR)/cxx/panel/ring3.c $(CURDIR)/cxx/panel/ring3.h
 	@mkdir -p $(@D)
-	$(CC_USER) $(USER_CFLAGS) -I$(ROOT_DIR)/src/libc/include -I$(ROOT_DIR)/src -c $< -o $@
+	$(CC_USER) $(USER_CFLAGS) -I$(ROOT_DIR)/programs/PureC-OS-Core-Programs/libc/include -I$(ROOT_DIR)/src -c $< -o $@
 
 install: bins
 	@mkdir -p $(PROGRAM_DIR)
