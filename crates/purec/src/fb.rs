@@ -8,8 +8,8 @@ struct TimeInfo {
     source: u32,
     reserved: u32,
 }
-const SYS_TIME_GET: u64 = 319;
-const SYS_BATTERY_INFO: u64 = 220;
+const SYS_TIME_GET: u64 = 210;
+const SYS_BATTERY_INFO: u64 = 218;
 
 #[repr(C)]
 struct BatteryInfo {

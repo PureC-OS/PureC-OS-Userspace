@@ -3,7 +3,7 @@
 use purec::fb::uptime_ms;
 use purec::{file_close, file_open, file_read, syscall};
 
-const SYS_SET_FONT_FACE: u64 = 107;
+const SYS_SET_FONT_FACE: u64 = u64::MAX;
 const CONFIG_PATH: &str = "/config/appear.ini";
 const CONFIG_NAME: &str = "appear.ini";
 const POLL_MS: u64 = 500;

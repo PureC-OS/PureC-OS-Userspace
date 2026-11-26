@@ -2,7 +2,7 @@ use purec::{file_close, file_open, file_read, syscall};
 
 pub const MAX_ENTRIES: usize = 24;
 const SCAN_DIR: &[u8] = b"/usr/share/applications/\0";
-const SYS_DIR_LIST_LONG: u64 = 288;
+const SYS_DIR_LIST_LONG: u64 = 36;
 const NAME_CAPACITY: usize = 256;
 const DIR_CAPACITY: usize = 64;
 const FILE_MAX: usize = 4096;
