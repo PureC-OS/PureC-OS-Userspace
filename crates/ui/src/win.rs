@@ -29,6 +29,16 @@ impl Win {
         self.cv.bounds()
     }
 
+    pub fn resize_to(&mut self, w: i32, h: i32) -> bool {
+        if !self.window.resize(w, h) {
+            return false;
+        }
+        let (aw, ah) = self.window.size();
+        self.cv = Canvas::new(aw.max(1), ah.max(1));
+        self.invalidate_all();
+        true
+    }
+
     pub fn invalidate(&mut self, r: Rect) {
         self.dirty = self.dirty.union(&r.intersect(&self.cv.bounds()));
     }

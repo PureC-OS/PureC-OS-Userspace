@@ -200,6 +200,8 @@ impl Drop for Window {
 }
 
 pub const KEY_F1: u8 = 1;
+pub const KEY_F2: u8 = 2;
+pub const KEY_F3: u8 = 3;
 pub const KEY_HOME: u8 = 4;
 pub const KEY_END: u8 = 5;
 pub const KEY_PAGE_UP: u8 = 6;
@@ -224,6 +226,8 @@ pub fn translate_key(key: i32, mods: u8) -> (u8, u8) {
             (table[(key - 0x04) as usize], 0)
         }
         0x3A => (0, KEY_F1),
+        0x3B => (0, KEY_F2),
+        0x3C => (0, KEY_F3),
         0x4A => (0, KEY_HOME),
         0x4B => (0, KEY_PAGE_UP),
         0x4C => (0, KEY_DELETE),
