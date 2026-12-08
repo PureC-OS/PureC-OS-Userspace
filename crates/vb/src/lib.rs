@@ -118,7 +118,7 @@ pub fn dnd_reply(target: &Window, accept: bool) {
 
 pub fn next_event(timeout_ms: i32) -> Option<Event> {
     let mut e = raw::RawEvent::empty();
-    let rc = unsafe { raw::vb_next_event(&mut e, timeout_ms) };
+    let rc = unsafe { raw::vb_next_event_ex(&mut e, timeout_ms) };
     if rc < 0 {
         return Some(Event::Disconnect);
     }

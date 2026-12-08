@@ -72,5 +72,5 @@ unsafe extern "C" {
     pub fn vb_dnd_start(source: *mut RawWindow, mime: *const c_char, data: *const c_void, size: usize) -> c_int;
     pub fn vb_dnd_reply(target: *mut RawWindow, accept: bool);
     pub fn vb_event_release(event: *mut RawEvent);
-    pub fn vb_next_event(event: *mut RawEvent, timeout_ms: c_int) -> c_int;
+    pub fn vb_next_event_ex(event: *mut RawEvent, timeout_ms: c_int) -> c_int;
 }
