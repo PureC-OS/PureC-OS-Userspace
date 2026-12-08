@@ -1,0 +1,13 @@
+[package]
+name = "config"
+version = "0.1.0"
+edition = "2021"
+description = "TOML configuration of the PureC OS desktop: files, defaults, themes"
+
+[dependencies]
+purec = { path = "../purec" }
+serde = { version = "1", default-features = false, features = ["alloc", "derive"] }
+toml = { version = "0.9", default-features = false, features = ["parse", "display", "serde"] }
+
+[lib]
+crate-type = ["rlib"]
