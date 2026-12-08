@@ -1,0 +1,15 @@
+[package]
+name = "desktop"
+version = "3.0.0"
+edition = "2021"
+
+[dependencies]
+purec = { path = "../purec" }
+vb = { path = "../vb" }
+gfx = { path = "../gfx" }
+config = { path = "../config" }
+ui = { path = "../ui" }
+
+[[bin]]
+name = "desktop"
+path = "src/main.rs"
