@@ -10,11 +10,13 @@ pub struct VolumePopup {
     icon_rect: Rect,
     volume: u32,
     muted: bool,
+    seen: (u32, u32),
 }
 
 impl VolumePopup {
     pub fn new() -> VolumePopup {
-        VolumePopup { slider: Slider::new(), icon_rect: Rect::default(), volume: purec::audio::volume(), muted: purec::audio::muted() }
+        let (volume, muted) = (purec::audio::volume(), purec::audio::muted());
+        VolumePopup { slider: Slider::new(), icon_rect: Rect::default(), volume, muted, seen: (volume, muted as u32) }
     }
 }
 
@@ -28,8 +30,7 @@ impl PopupView for VolumePopup {
     }
 
     fn paint(&mut self, env: &mut Env, cv: &mut Canvas, tray: &Tray) {
-        self.volume = tray.volume;
-        self.muted = tray.muted;
+        let _ = tray;
         self.slider.value = self.volume;
         let area = frame(env, cv);
         let pal = env.ui.pal;
@@ -69,6 +70,13 @@ impl PopupView for VolumePopup {
     }
 
     fn tick(&mut self, _env: &mut Env, tray: &Tray) -> bool {
-        tray.volume != self.volume || tray.muted != self.muted
+        let now = (tray.volume, tray.muted as u32);
+        if now != self.seen {
+            self.seen = now;
+            self.volume = tray.volume;
+            self.muted = tray.muted;
+            return true;
+        }
+        false
     }
 }
