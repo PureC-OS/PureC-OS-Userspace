@@ -9,6 +9,7 @@ vb = { path = "../vb" }
 gfx = { path = "../gfx" }
 config = { path = "../config" }
 ui = { path = "../ui" }
+libm = "0.2"
 
 [[bin]]
 name = "desk_app"

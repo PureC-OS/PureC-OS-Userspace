@@ -53,13 +53,15 @@ SIGN_KEY ?= $(HOME)/.config/purec-pkg/signing.pem
 APP_ENTRIES := clock calc calendar
 ICONS := $(notdir $(wildcard $(CURDIR)/assets/icons/*.icn))
 WALLPAPERS := $(notdir $(wildcard $(CURDIR)/assets/wallpapers/*.png))
+FONTS := $(notdir $(wildcard $(CURDIR)/assets/fonts/*.ttf))
+THEMES := $(notdir $(wildcard $(CURDIR)/data/desktop/themes/*.toml))
 
 package: bins
 	@mkdir -p $(PKG_OUT)
 	rm -f $(PKG_OUT)/userspace-*.pkg.tar.gz*
 	python3 $(ROOT_DIR)/mk/pkg/mkpkg.py --name userspace --version $(VERSION)-$(PKGREL) \
 		--desc "PureC OS desktop: shell, panels and applications on video-backend" \
-		--depend "video-backend>=1.2.0" -o $(PKG_OUT) \
+		--depend "video-backend>=1.3.0" -o $(PKG_OUT) \
 		--file usr/bin/desktop-rs=$(OUT_DIR)/desktop \
 		--file usr/bin/desk-app=$(OUT_DIR)/desk_app \
 		--file usr/bin/hello-rs=$(OUT_DIR)/hello \
@@ -67,6 +69,11 @@ package: bins
 		$(foreach i,$(ICONS),--file usr/share/icons/purec/$(i)=$(CURDIR)/assets/icons/$(i)) \
 		--file usr/share/icons/purec/NOTICE=$(CURDIR)/assets/icons/NOTICE \
 		$(foreach w,$(WALLPAPERS),--file usr/share/wallpapers/$(w)=$(CURDIR)/assets/wallpapers/$(w)) \
+		$(foreach f,$(FONTS),--file usr/share/fonts/purec/$(f)=$(CURDIR)/assets/fonts/$(f)) \
+		--file usr/share/fonts/purec/NOTICE=$(CURDIR)/assets/fonts/NOTICE \
+		--file usr/share/purec/desktop/desktop.toml=$(CURDIR)/data/desktop/desktop.toml \
+		--file usr/share/purec/desktop/monitor.toml=$(CURDIR)/data/desktop/monitor.toml \
+		$(foreach t,$(THEMES),--file usr/share/purec/desktop/themes/$(t)=$(CURDIR)/data/desktop/themes/$(t)) \
 		--file usr/lib/init/system/desktop.service=$(CURDIR)/units/desktop.service \
 		--file usr/lib/init/system/graphical.target.wants/desktop.service=$(CURDIR)/units/desktop.service
 	if [ -f "$(SIGN_KEY)" ]; then python3 $(ROOT_DIR)/mk/pkg/pkgsign.py sign $(SIGN_KEY) $(PKG_FILE) $(PKG_FILE).sig; fi
