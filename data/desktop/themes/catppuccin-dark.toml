@@ -1,0 +1,17 @@
+name = "catppuccin-dark"
+background = "#181825"
+surface = "#1E1E2E"
+surface_hover = "#313244"
+panel = "#11111B"
+text = "#CDD6F4"
+text2 = "#9399B2"
+accent = "#89B4FA"
+accent_text = "#11111B"
+success = "#A6E3A1"
+warning = "#F9E2AF"
+error = "#F38BA8"
+selection = "#89B4FA"
+border = "#45475A"
+corner_radius = 8
+shadow = "#000000"
+shadow_size = 10

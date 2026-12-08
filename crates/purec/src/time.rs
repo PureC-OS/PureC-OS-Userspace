@@ -132,3 +132,23 @@ pub fn battery() -> Option<Battery> {
     }
     Some(Battery { percent: info.percent, charging: info.charging != 0 })
 }
+
+pub fn to_epoch(year: i32, month: u32, day: u32, hour: u32, minute: u32, second: u32) -> i64 {
+    let y = if month <= 2 { year - 1 } else { year } as i64;
+    let era = y.div_euclid(400);
+    let yoe = y - era * 400;
+    let mp = (month as i64 + 9) % 12;
+    let doy = (153 * mp + 2) / 5 + day as i64 - 1;
+    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    (era * 146097 + doe - 719468) * 86400 + hour as i64 * 3600 + minute as i64 * 60 + second as i64
+}
+
+unsafe extern "C" {
+    fn pc_time_set(unix_seconds: i64, tz_minutes: i32) -> i32;
+}
+
+pub fn set_local(year: i32, month: u32, day: u32, hour: u32, minute: u32, second: u32) -> bool {
+    let tz = read().map_or(0, |i| i.tz_minutes);
+    let unix = to_epoch(year, month, day, hour, minute, second) - tz as i64 * 60;
+    unsafe { pc_time_set(unix, tz) >= 0 }
+}

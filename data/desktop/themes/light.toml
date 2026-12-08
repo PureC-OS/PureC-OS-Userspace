@@ -1,0 +1,17 @@
+name = "light"
+background = "#E6E9EF"
+surface = "#EFF1F5"
+surface_hover = "#DCE0E8"
+panel = "#DCE0E8"
+text = "#4C4F69"
+text2 = "#8C8FA1"
+accent = "#1E66F5"
+accent_text = "#FFFFFF"
+success = "#40A02B"
+warning = "#DF8E1D"
+error = "#D20F39"
+selection = "#1E66F5"
+border = "#BCC0CC"
+corner_radius = 8
+shadow = "#000000"
+shadow_size = 10

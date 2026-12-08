@@ -1,0 +1,17 @@
+name = "nord"
+background = "#2E3440"
+surface = "#3B4252"
+surface_hover = "#434C5E"
+panel = "#242933"
+text = "#ECEFF4"
+text2 = "#9AA0B0"
+accent = "#88C0D0"
+accent_text = "#2E3440"
+success = "#A3BE8C"
+warning = "#EBCB8B"
+error = "#BF616A"
+selection = "#88C0D0"
+border = "#4C566A"
+corner_radius = 8
+shadow = "#000000"
+shadow_size = 10

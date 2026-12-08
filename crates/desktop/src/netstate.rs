@@ -1,4 +1,4 @@
-use purec::net::{self, WifiNet, WifiStatus, Wired};
+use purec::net::{self, WifiStatus, Wired};
 
 pub struct NetSnapshot {
     pub wifi: WifiStatus,
@@ -63,8 +63,4 @@ impl LinkKind {
             LinkKind::None => "net-off",
         }
     }
-}
-
-pub fn same_nets(a: &[WifiNet], b: &[WifiNet]) -> bool {
-    a == b
 }

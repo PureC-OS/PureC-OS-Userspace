@@ -11,7 +11,6 @@ pub struct Tray {
     net_at: u64,
     vol_at: u64,
     bat_at: u64,
-    pub has_battery_probe: bool,
 }
 
 impl Tray {
@@ -25,7 +24,6 @@ impl Tray {
             net_at: 0,
             vol_at: 0,
             bat_at: 0,
-            has_battery_probe: true,
         };
         let n = time::uptime_ms();
         t.net_at = n;
@@ -68,10 +66,6 @@ impl Tray {
             changed = true;
         }
         changed
-    }
-
-    pub fn force_net(&mut self) {
-        self.net = NetSnapshot::read();
     }
 }
 

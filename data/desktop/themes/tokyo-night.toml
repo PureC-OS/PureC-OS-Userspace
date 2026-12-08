@@ -1,0 +1,17 @@
+name = "tokyo-night"
+background = "#1A1B26"
+surface = "#24283B"
+surface_hover = "#292E42"
+panel = "#16161E"
+text = "#C0CAF5"
+text2 = "#9AA5CE"
+accent = "#7AA2F7"
+accent_text = "#1A1B26"
+success = "#9ECE6A"
+warning = "#E0AF68"
+error = "#F7768E"
+selection = "#7AA2F7"
+border = "#565F89"
+corner_radius = 8
+shadow = "#000000"
+shadow_size = 10

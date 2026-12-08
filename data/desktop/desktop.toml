@@ -1,0 +1,28 @@
+theme = "catppuccin-dark"
+wallpaper = "/usr/share/wallpapers/wp07.png"
+wallpaper_mode = "cover"
+
+[fonts]
+regular = "/usr/share/fonts/purec/DejaVuSans.ttf"
+bold = "/usr/share/fonts/purec/DejaVuSans-Bold.ttf"
+ui_size = 14.0
+small_size = 12.0
+title_size = 16.0
+icon_label_size = 12.0
+clock_size = 14.0
+
+[icons]
+cell_width = 96
+cell_height = 100
+spacing = 6
+size = 48
+margin = 12
+
+[panel]
+position = "bottom"
+height = 44
+
+[clock]
+format = "24h"
+seconds = false
+show_date = true
