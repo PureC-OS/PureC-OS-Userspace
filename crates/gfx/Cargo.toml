@@ -1,0 +1,13 @@
+[package]
+name = "gfx"
+version = "0.1.0"
+edition = "2021"
+description = "2D canvas, PNG and icon decoding and TrueType text for the PureC OS desktop"
+
+[dependencies]
+fontdue = { version = "0.9.5", default-features = false, features = ["hashbrown"] }
+miniz_oxide = { version = "0.8", default-features = false, features = ["with-alloc"] }
+libm = "0.2"
+
+[lib]
+crate-type = ["rlib"]
