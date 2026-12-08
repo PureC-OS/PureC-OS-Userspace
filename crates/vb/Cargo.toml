@@ -1,8 +1,11 @@
 [package]
 name = "vb"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
-description = "Bindings to libvb, the client library of the video-backend display server"
+description = "Safe wrapper over libvb, the client library of the video-backend display server"
+
+[dependencies]
+purec = { path = "../purec" }
 
 [lib]
 crate-type = ["rlib"]
