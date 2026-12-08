@@ -1,17 +1,12 @@
 [workspace]
 members = [
     "crates/purec",
-    "crates/hello",
-    "crates/desk_display",
-    "crates/desk_calc",
-    "crates/desk_datetime",
-    "crates/desk_clock",
-    "crates/desk_calendar",
-    "crates/desk_personal",
-    "crates/desk_panel",
-    "crates/desk_wallpaper",
-    "crates/desktop",
     "crates/vb",
+    "crates/gfx",
+    "crates/config",
+    "crates/ui",
+    "crates/hello",
+    "crates/desktop",
     "crates/desk_app",
 ]
 resolver = "2"

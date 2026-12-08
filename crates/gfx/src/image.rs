@@ -62,6 +62,10 @@ impl WallpaperMode {
 }
 
 impl Image {
+    pub fn from_png(data: &[u8]) -> Option<Image> {
+        crate::png::decode(data)
+    }
+
     pub fn resized(&self, nw: usize, nh: usize) -> Image {
         let mut out = vec![0u32; nw * nh];
         if self.w == 0 || self.h == 0 || nw == 0 || nh == 0 {
@@ -70,13 +74,13 @@ impl Image {
         let down_x = self.w > nw * 2;
         let down_y = self.h > nh * 2;
         for y in 0..nh {
-            let fy = ((y * 2 + 1) * self.h * 128 / nh) as i64 / 256 - 128;
+            let fy = ((y * 2 + 1) * self.h * 64 / nh) as i64 - 64;
             let sy0 = (fy.max(0) >> 7) as usize;
             let wy = (fy.max(0) & 127) as u32;
             let sy1 = (sy0 + 1).min(self.h - 1);
             let sy0 = sy0.min(self.h - 1);
             for x in 0..nw {
-                let fx = ((x * 2 + 1) * self.w * 128 / nw) as i64 / 256 - 128;
+                let fx = ((x * 2 + 1) * self.w * 64 / nw) as i64 - 64;
                 let sx0 = (fx.max(0) >> 7) as usize;
                 let wx = (fx.max(0) & 127) as u32;
                 let sx1 = (sx0 + 1).min(self.w - 1);
