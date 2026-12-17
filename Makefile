@@ -32,7 +32,7 @@ export RUSTFLAGS := \
 all: install
 
 libpurec:
-	$(MAKE) -C $(ROOT_DIR)/programs/PureC-OS-Core-Programs/libc
+	$(MAKE) -C $(PUREC_ROOT)/programs/PureC-OS-Core-Programs/libc
 
 libvb:
 	$(MAKE) -C $(ROOT_DIR)/video-backend
@@ -59,7 +59,7 @@ THEMES := $(notdir $(wildcard $(CURDIR)/data/desktop/themes/*.toml))
 package: bins
 	@mkdir -p $(PKG_OUT)
 	rm -f $(PKG_OUT)/userspace-*.pkg.tar.gz*
-	python3 $(ROOT_DIR)/mk/pkg/mkpkg.py --name userspace --version $(VERSION)-$(PKGREL) \
+	python3 $(PUREC_ROOT)/mk/pkg/mkpkg.py --name userspace --version $(VERSION)-$(PKGREL) \
 		--desc "PureC OS desktop: shell, panels and applications on video-backend" \
 		--depend "video-backend>=1.3.0" -o $(PKG_OUT) \
 		--file usr/bin/desktop-rs=$(OUT_DIR)/desktop \
@@ -76,5 +76,5 @@ package: bins
 		$(foreach t,$(THEMES),--file usr/share/purec/desktop/themes/$(t)=$(CURDIR)/data/desktop/themes/$(t)) \
 		--file usr/lib/init/system/desktop.service=$(CURDIR)/units/desktop.service \
 		--file usr/lib/init/system/graphical.target.wants/desktop.service=$(CURDIR)/units/desktop.service
-	if [ -f "$(SIGN_KEY)" ]; then python3 $(ROOT_DIR)/mk/pkg/pkgsign.py sign $(SIGN_KEY) $(PKG_FILE) $(PKG_FILE).sig; fi
+	if [ -f "$(SIGN_KEY)" ]; then python3 $(PUREC_ROOT)/mk/pkg/pkgsign.py sign $(SIGN_KEY) $(PKG_FILE) $(PKG_FILE).sig; fi
 	@ls -l $(PKG_OUT)/userspace-*
