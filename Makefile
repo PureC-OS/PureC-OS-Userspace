@@ -61,7 +61,7 @@ package: bins
 	rm -f $(PKG_OUT)/userspace-*.pkg.tar.gz*
 	python3 $(PUREC_ROOT)/mk/pkg/mkpkg.py --name userspace --version $(VERSION)-$(PKGREL) \
 		--desc "PureC OS desktop: shell, panels and applications on video-backend" \
-		--depend "video-backend>=1.3.0" -o $(PKG_OUT) \
+		--depend "video-backend>=2.0.0" -o $(PKG_OUT) \
 		--file usr/bin/desktop-rs=$(OUT_DIR)/desktop \
 		--file usr/bin/desk-app=$(OUT_DIR)/desk_app \
 		--file usr/bin/hello-rs=$(OUT_DIR)/hello \
