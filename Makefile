@@ -38,6 +38,8 @@ libvb:
 	$(MAKE) -C $(ROOT_DIR)/video-backend
 
 bins: libpurec libvb $(LD_SCRIPT)
+	@if [ $(LIBVB) -nt $(OUT_DIR)/desktop ] || [ $(LIB_DIR)/libpurec.a -nt $(OUT_DIR)/desktop ]; then \
+		find crates -name main.rs -exec touch {} +; fi
 	$(CARGO) build $(PROFILE_FLAG) --target $(TARGET)
 
 install: bins
