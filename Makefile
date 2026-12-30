@@ -32,7 +32,7 @@ export RUSTFLAGS := \
 all: install
 
 libpurec:
-	$(MAKE) -C $(PUREC_ROOT)/programs/PureC-OS-Core-Programs/libc
+	$(MAKE) -C $(PUREC_ROOT)/PureC-LibC
 
 libvb:
 	$(MAKE) -C $(ROOT_DIR)/video-backend
