@@ -222,7 +222,9 @@ pub fn translate_key(key: i32, mods: u8) -> (u8, u8) {
     const UPPER: &[u8; 53] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*()\n\x1b\x08\t _+{}|~:\"~<>?";
     match key {
         0x04..=0x38 => {
-            let table = if mods & MOD_SHIFT != 0 { UPPER } else { LOWER };
+            // Caps Lock flips Shift, but only for letters.
+            let caps = key <= 0x1D && unsafe { raw::vb_caps_lock() };
+            let table = if (mods & MOD_SHIFT != 0) != caps { UPPER } else { LOWER };
             (table[(key - 0x04) as usize], 0)
         }
         0x3A => (0, KEY_F1),

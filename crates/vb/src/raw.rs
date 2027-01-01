@@ -45,6 +45,7 @@ unsafe extern "C" {
     pub fn free(ptr: *mut c_void);
     pub fn vb_connect() -> c_int;
     pub fn vb_disconnect();
+    pub fn vb_caps_lock() -> bool;
     pub fn vb_screen_size(width: *mut c_int, height: *mut c_int);
     pub fn vb_work_area(x: *mut c_int, y: *mut c_int, w: *mut c_int, h: *mut c_int);
     pub fn vb_window_create_role(x: c_int, y: c_int, w: c_int, h: c_int, title: *const c_char, role: c_int) -> *mut RawWindow;
